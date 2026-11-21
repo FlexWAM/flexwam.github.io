@@ -23,8 +23,15 @@
 
 /* Research-page layout. Video and chart presentation are defined separately below. */
 :root {
-  --maximum-text-width: 70rem;
-  --minimum-inline-margin: 1.5rem;
+  /* Wide media canvas; prose keeps its own readable measure. */
+  --maximum-text-width: 93.75rem;
+  --minimum-inline-margin: clamp(1.25rem, 3.6vw, 3.25rem);
+  --page-width: min(
+    var(--maximum-text-width),
+    calc(100% - 2 * var(--minimum-inline-margin))
+  );
+  --precision-media-width: 84rem;
+  --routing-media-width: clamp(52rem, 64vw, 64rem);
   --actual-inline-margin: max(
     var(--minimum-inline-margin),
     (100vw - var(--maximum-text-width)) / 2
@@ -52,6 +59,7 @@ body.prose {
   line-height: 1.85;
 }
 main {
+  width: var(--page-width);
   max-width: var(--maximum-text-width);
   margin-inline: auto;
   padding-inline: 0;
@@ -89,6 +97,9 @@ main h3 {
   box-shadow: 0 3px 18px rgb(30 58 138 / 5%);
 }
 .site-nav > div {
+  width: var(--page-width);
+  max-width: var(--maximum-text-width);
+  padding-inline: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   height: 4rem;
@@ -143,9 +154,10 @@ main h3 {
   pointer-events: none;
 }
 .hero-inner {
-  max-width: 66rem;
+  width: var(--page-width);
+  max-width: var(--maximum-text-width);
   margin: 0 auto;
-  padding: 4rem 1.5rem 2.75rem;
+  padding: 4rem 0 2.75rem;
   text-align: center;
 }
 .eyebrow {
@@ -468,7 +480,7 @@ main > .routing-guide {
 }
 .task-panel.two-clips {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 52rem;
+  max-width: var(--routing-media-width);
   margin-inline: auto;
   gap: 2rem;
 }
@@ -782,7 +794,8 @@ main > .routing-guide {
   color: var(--brand);
 }
 .site-footer {
-  max-width: 70rem;
+  width: var(--page-width);
+  max-width: var(--maximum-text-width);
   margin: 5rem auto 0;
   border-top: 1px solid var(--rule);
   padding: 2.5rem 0;
@@ -846,12 +859,6 @@ main .katex-display {
   text-indent: -2rem;
   margin-left: 2rem;
 }
-@media (max-width: 1180px) {
-  main,
-  .site-footer {
-    margin-inline: 1.5rem;
-  }
-}
 @media (max-width: 900px) {
   .hero-inner {
     padding-top: 3rem;
@@ -884,12 +891,8 @@ main .katex-display {
     font-size: 1.125rem;
     line-height: 1.8;
   }
-  main,
-  .site-footer {
-    margin-inline: 1.25rem;
-  }
   .hero-inner {
-    padding: 2.5rem 1.25rem 2rem;
+    padding: 2.5rem 0 2rem;
   }
   .hero-summary {
     font-size: 1.0625rem;
@@ -1126,7 +1129,7 @@ main .katex-display {
   display: flex;
   flex-direction: column;
   gap: 2.75rem;
-  max-width: 62rem;
+  max-width: var(--precision-media-width);
   margin: 2.5rem auto 4rem;
 }
 .success-rollouts .clip-title {

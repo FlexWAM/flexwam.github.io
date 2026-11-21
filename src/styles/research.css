@@ -13,7 +13,7 @@ main .section-heading h2,
 }
 
 .section-heading.precision-intro {
-  max-width: 62rem;
+  max-width: var(--precision-media-width);
 }
 .precision-intro p {
   margin: 1.5rem 0 0;
@@ -306,6 +306,9 @@ main .section-heading h2,
   font-weight: 600;
   line-height: 1.4;
   color: #193858;
+}
+.routing-switch .demo-heading {
+  max-width: var(--routing-media-width);
 }
 .research-section .demo-heading > p {
   max-width: 52rem;
