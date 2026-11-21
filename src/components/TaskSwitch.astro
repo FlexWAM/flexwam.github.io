@@ -33,11 +33,7 @@ const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   data-switch={name}
 >
   <div class="demo-heading">
-    <div>
-      <p class="demo-label">
-        {columns === 2 ? "Visual routing" : "Evaluation rollouts"}
-      </p><h3 data-demo-title>{panels[0].label}</h3>
-    </div>
+    <h3 data-demo-title>{panels[0].label}</h3>
     <p data-demo-description>{panels[0].description}</p>
   </div>
   {

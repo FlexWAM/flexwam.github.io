@@ -6,7 +6,7 @@ export const researchTasks = [
     trials: "20 trials",
     scene: 16,
     description:
-      "Align an Ethernet connector with its port and complete the insertion under tight positional and angular tolerances.",
+      "Insert an Ethernet connector under tight positional and angular tolerances.",
   },
   {
     id: "peg-l",

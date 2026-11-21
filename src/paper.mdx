@@ -70,9 +70,10 @@ import tasks from "./assets/tasks.png";
 
 <OverviewVideo />
 
-<div className="section-heading"><h2 id="consecutive-successes">Randomized precision tests</h2></div>
-
-We evaluate FlexWAM’s robustness to randomized target placements on peg-in-hole and cable insertion tasks.
+<header className="section-heading precision-intro">
+  <h2 id="consecutive-successes">Randomized precision tests</h2>
+  <p>Randomized target placements test FlexWAM’s robustness in peg-in-hole and cable insertion.</p>
+</header>
 
 <div class="success-rollouts not-prose">
   <PrecisionTrial task="cable" />
@@ -82,61 +83,77 @@ We evaluate FlexWAM’s robustness to randomized target placements on peg-in-hol
 
 <section className="research-section demo-section not-prose" aria-labelledby="routing">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">01 / Visual routing</p><h2 id="routing">Dynamic view weights</h2></div>
+    <div><p className="chapter-kicker">01 / Visual routing</p><h2 id="routing">Flexible visual routing</h2></div>
     <p className="chapter-intro">FlexWAM rollouts show three camera views and their dynamic routing weights.</p>
   </header>
   <RoutingGallery />
-  <p className="evidence-note">Camera labels report the current weights; the curves trace them over time. These weights act as observation-dependent priors for action-to-view attention.</p>
 </section>
 
 <section className="research-section not-prose" aria-labelledby="perspective">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">02 / Motivation</p><h2 id="perspective">Different views.<br />{" "}Different roles.</h2></div>
-    <p className="chapter-intro">A wrist camera can reveal an insertion point that the global view cannot see. As the robot moves, the most useful view changes with it.</p>
+    <div><p className="chapter-kicker">02 / Motivation</p><h2 id="perspective">Different views, different roles</h2></div>
+    <p className="chapter-intro">Complementary camera views reveal different details, and their relevance changes as manipulation unfolds.</p>
   </header>
 
   <Figure fullWidth>
     <Picture slot="figure" src={teaser} alt="An occluded placement scene motivates preserving local camera detail and learning each view’s contribution to action prediction." />
-    <Fragment slot="caption">Complementary views, unequal relevance. FlexWAM preserves local visual detail, exchanges context across cameras, and learns how much each view contributes to the current action.</Fragment>
+    <Fragment slot="caption">Independent view encoding preserves detail; counterfactual credit calibrates each camera’s contribution to action prediction.</Fragment>
   </Figure>
 
   <div className="research-takeaway">
-    <h3>Preserve detail.<br />{" "}Learn where to look.</h3>
-    <p>Tiling camera images into a fixed canvas can sacrifice the detail needed for precise manipulation. FlexWAM encodes each view separately, alternates within-view and cross-view attention, and makes camera contributions explicit through observation-dependent routing.</p>
+    <h3>Preserve detail. Learn where to look.</h3>
+    <p>Tiling camera images can sacrifice fine detail. FlexWAM encodes each view separately, alternates within-view and cross-view attention, and routes visual information according to the current observation.</p>
   </div>
 </section>
 
 <section className="research-section not-prose" aria-labelledby="method">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">03 / Method</p><h2 id="method">Learning to route<br />{" "}with counterfactual credit.</h2></div>
-    <p className="chapter-intro">Action loss alone can leave camera weights nearly uniform. <strong>Counterfactual (CF) view credit</strong> gives the router a direct learning signal: how much does action prediction depend on each view?</p>
+    <div><p className="chapter-kicker">03 / Method</p><h2 id="method">Counterfactual visual routing</h2></div>
+    <p className="chapter-intro">FlexWAM encodes each view independently and alternates within-view and cross-view attention. <strong>Counterfactual (CF) view credit</strong> measures action-loss changes under view masking, while a critic learns normalized credit to calibrate the router. View-Routed Action Attention uses observation-dependent camera weights to adapt each view’s contribution to action generation.</p>
   </header>
 
   <figure className="method-framework">
     <header>
-      <h3>Mask a view. Measure what changes.</h3>
-      <p>Counterfactual view credit measures the change in action loss when one visual branch is masked. A critic learns normalized credit and calibrates the router.</p>
+      <h3><span>Mask a view.</span>{" "}<span>Measure what changes.</span></h3>
+      <p>Masking a view reveals its credit through the change in action loss; a critic learns normalized credit to calibrate the router.</p>
     </header>
     <Picture src={framework} alt="FlexWAM framework: view-aware world modeling, counterfactual view credit, and the view-routed action expert." />
     <figcaption>The critic supervises routing during training; observation-dependent view weights guide action generation through View-Routed Action Attention.</figcaption>
   </figure>
 
-  <div className="research-takeaway">
-    <h3>Learn view credit.<br />{" "}Route from the observation.</h3>
-    <p>The critic and counterfactual evaluations are used only during training. At deployment, the router predicts camera weights once per observation and reuses them across action-denoising steps.</p>
-  </div>
-
 </section>
 
 <section className="research-section not-prose" aria-labelledby="experiments">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">04 / Experiments</p><h2 id="experiments">Precision insertion.<br />{" "}Bimanual coordination.</h2></div>
+    <div><p className="chapter-kicker">04 / Experiments</p><h2 id="experiments">Precision insertion. Deformable and dynamic manipulation.</h2></div>
     <p className="chapter-intro">Five real-world tasks test fine alignment, deformable-object manipulation, and moving-object handling on the single-arm Flexiv and dual-arm PiPER.</p>
   </header>
 
   <div className="results-intro">
     <h3>Stronger performance across two backbones</h3>
-    <p>FlexWAM reaches <strong>77.2%</strong> mean task success with Wan and <strong>83.8%</strong> with LingBot—gains of <strong>16.4</strong> and <strong>23.0 percentage points</strong> over OpenWAM, the strongest baseline by five-task mean success.</p>
+    <p>Mean success rate across five tasks</p>
+    <div className="success-gains">
+      <article className="success-gain" aria-label="FlexWAM Wan success gain over pi 0.5">
+        <div className="success-comparison">
+          <div className="success-baseline"><p>π₀.₅</p><strong>55.6<span>%</span></strong></div>
+          <span className="success-arrow" aria-hidden="true">→</span>
+          <div className="success-ours"><p>FlexWAM (Wan)</p><strong>77.2<span>%</span></strong></div>
+        </div>
+        <div className="success-gain-summary">
+          <p><strong>+21.6</strong> percentage points</p>
+        </div>
+      </article>
+      <article className="success-gain" aria-label="FlexWAM LingBot success gain over pi 0.5">
+        <div className="success-comparison">
+          <div className="success-baseline"><p>π₀.₅</p><strong>55.6<span>%</span></strong></div>
+          <span className="success-arrow" aria-hidden="true">→</span>
+          <div className="success-ours"><p>FlexWAM (LingBot)</p><strong>83.8<span>%</span></strong></div>
+        </div>
+        <div className="success-gain-summary">
+          <p><strong>+28.2</strong> percentage points</p>
+        </div>
+      </article>
+    </div>
   </div>
   <SuccessChart />
 
@@ -144,7 +161,7 @@ We evaluate FlexWAM’s robustness to randomized target placements on peg-in-hol
   <div className="evaluation-evidence">
     <header>
       <h3 id="same-scene-baselines">All evaluation cases</h3>
-      <p>Inspect both FlexWAM backbones and four baselines on the same five tasks. Each compilation includes a representative rollout, evaluation scenes, and per-scene outcomes.</p>
+      <p>Compare both FlexWAM backbones with four baselines across five tasks. Each video shows a representative rollout and outcomes for every evaluation scene.</p>
     </header>
   <EvaluationGallery />
   <p className="evidence-note">Choose a task below the videos; scroll or use the arrows to compare all six methods. Open fullscreen to inspect individual trials. Playback speeds are marked in each video.</p>
@@ -155,7 +172,6 @@ We evaluate FlexWAM’s robustness to randomized target placements on peg-in-hol
     <p>Demonstrations are collected at 30 Hz. Flexiv uses two fixed cameras and one wrist camera; PiPER uses one global camera and two wrist cameras. Static tasks use the same 20 randomized initial positions across methods. Conveyor sorting uses 100 blocks across 10 scenes under an identical placement protocol.</p>
     <Figure fullWidth>
       <Picture slot="figure" src={tasks} alt="Five real-world tasks and camera configurations on Flexiv and PiPER." />
-      <Fragment slot="caption">Both <a href="https://manipulation-net.org/tasks/peg_in_hole.html" target="_blank" rel="noopener noreferrer">ManipulationNet</a> peg-in-hole tasks use 0.02 mm clearance. Pencil-case success requires both pen placement and zipper closure.</Fragment>
     </Figure>
   </details>
 </section>

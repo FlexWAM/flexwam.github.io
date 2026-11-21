@@ -89,7 +89,23 @@ main h3 {
   box-shadow: 0 3px 18px rgb(30 58 138 / 5%);
 }
 .site-nav > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   height: 4rem;
+}
+.site-nav > div > a {
+  justify-self: start;
+}
+.site-nav .section-nav-scroll {
+  grid-column: 2;
+}
+@media (max-width: 960px) {
+  .site-nav > div {
+    display: flex;
+  }
+  .site-nav .section-nav-scroll {
+    margin-inline: auto;
+  }
 }
 .section-nav-scroll {
   scrollbar-width: none;

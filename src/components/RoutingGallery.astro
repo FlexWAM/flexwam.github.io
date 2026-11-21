@@ -2,12 +2,16 @@
 import TaskSwitch from "./TaskSwitch.astro";
 import { media } from "../lib/media";
 import { researchTasks } from "../lib/researchTasks";
-const panels = researchTasks.map((task) => ({
+const routingTasks = [
+  ...researchTasks.filter((task) => task.platform === "PiPER"),
+  ...researchTasks.filter((task) => task.platform !== "PiPER"),
+];
+const panels = routingTasks.map((task) => ({
   ...task,
   clips: ["wan", "lingbot"].map((backbone) => ({
     src: media(`videos/router/compact/${task.id}-${backbone}.mp4`),
     title: `FlexWAM (${backbone === "wan" ? "Wan" : "LingBot"})`,
-    detail: `${task.platform} · scene ${task.scene}`,
+    detail: task.platform,
     tone: "ours" as const,
   })),
 }));
