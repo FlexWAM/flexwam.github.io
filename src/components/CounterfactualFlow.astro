@@ -1,0 +1,434 @@
+---
+import { media } from "../lib/media";
+import { cfExamples, stagesFor } from "../lib/counterfactual";
+interface Props { example?: keyof typeof cfExamples }
+const { example = "pencil" } = Astro.props;
+const scene = cfExamples[example];
+const cfViews = scene.views;
+const cfStages = stagesFor(cfViews);
+const paths = [
+  "M100 0V24Q100 36 112 36H288Q300 36 300 48V70",
+  "M300 0V70",
+  "M500 0V24Q500 36 488 36H312Q300 36 300 48V70",
+];
+---
+
+<div class="cf-flow" data-cf-flow data-example={example} data-frame-source={["zipping", "conveyor", "round"].includes(example) ? "router" : "teaser"} data-stage="0" data-playing="false">
+  <div class="cf-toolbar">
+    <span class="cf-label"
+      ><i aria-hidden="true"></i> {scene.title}</span
+    >
+    <span class="cf-example">CF view credit · Illustrative values</span>
+  </div>
+  <header class="cf-scene-heading">
+    <h3 data-cf-title>{cfStages[0].title}</h3>
+    <p data-cf-description>{cfStages[0].description}</p>
+  </header>
+
+  <div class="cf-controls">
+    <div
+      class="cf-steps"
+      role="group"
+      aria-label="Counterfactual walkthrough steps"
+    >
+      {
+        cfStages.map((stage, index) => (
+          <button type="button" data-cf-step={index} aria-pressed={index === 0}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            {stage.label}
+          </button>
+        ))
+      }
+    </div>
+    <button
+      class="cf-play"
+      type="button"
+      data-cf-play
+      aria-label="Play counterfactual animation"
+      ><span data-cf-play-icon aria-hidden="true">▶</span><span
+        data-cf-play-text>Play</span
+      ></button
+    >
+    <button
+      class="cf-replay"
+      type="button"
+      data-cf-replay
+      aria-label="Restart counterfactual animation">↺</button
+    >
+  </div>
+
+  <div class="cf-workbench">
+    <div class="cf-observation">
+      <div class="cf-observation-heading">
+        <span>One observation · three views</span><span
+          >Fixed model &amp; action noise</span
+        >
+      </div>
+      <div class="cf-cameras">
+        {
+          cfViews.map((view, index) => (
+            <button
+              class="cf-camera"
+              type="button"
+              data-cf-camera={index}
+              aria-label={`Show the ${view.label.toLowerCase()} branch intervention`}
+              aria-pressed="false"
+              style={`--camera-color:${view.color}`}
+            >
+              <span class="cf-camera-image">
+                <img
+                  src={media(`images/counterfactual/${view.id}.webp`)}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  alt={`${view.label} view of ${scene.task}, extracted from ${scene.source}`}
+                />
+                <span class="cf-mask" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="m3 3 18 18M10.5 10.5a2.1 2.1 0 0 0 3 3M9.5 5.3A10 10 0 0 1 12 5c5 0 9 7 9 7a18 18 0 0 1-3.5 4M6.4 6.4C3.5 8.5 3 12 3 12s4 7 9 7a10 10 0 0 0 5.5-1.5" />
+                  </svg>
+                  <span>Branch masked</span>
+                </span>
+                <span class="cf-gate" data-cf-gate>
+                  Gate 1
+                </span>
+              </span>
+              <span class="cf-camera-name">
+                <i aria-hidden="true" />
+                {view.label}
+                <span aria-hidden="true">↗</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+      <svg
+        class="cf-connections"
+        viewBox="0 0 600 70"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {
+          cfViews.map((view, index) => (
+            <g data-cf-branch={index} style={`--camera-color:${view.color}`}>
+              <path data-cf-wire={index} d={paths[index]} />
+              <circle
+                class="cf-signal"
+                r="4"
+                style={`offset-path:path('${paths[index]}');animation-delay:${index * -0.6}s`}
+              />
+              <g
+                class="cf-cut"
+                transform={`translate(${100 + index * 200},16)`}
+              >
+                <>
+                  <circle r="10" />
+                  <path d="m-3-3 6 6m-6 0 6-6" />
+                </>
+              </g>
+            </g>
+          ))
+        }
+      </svg>
+      <div class="cf-expert">
+        <svg viewBox="0 0 32 32" aria-hidden="true"
+          ><path d="m16 3 12 7-12 7-12-7 12-7ZM4 16l12 7 12-7M4 22l12 7 12-7"
+          ></path></svg
+        >
+        <div>
+          <strong>Action expert</strong><span
+            >Mask at action-to-view attention</span
+          >
+        </div>
+      </div>
+      <div class="cf-loss-pair">
+        <div>
+          <span>Reference loss</span><strong>ℓ<sub>all</sub></strong
+          >
+        </div>
+        <span class="cf-loss-separator" aria-hidden="true">→</span>
+        <div>
+          <span data-cf-loss-label>All views available</span><strong
+            ><span data-cf-loss-symbol>ℓ<sub>all</sub></span></strong
+          >
+        </div>
+      </div>
+      <div
+        class="cf-loss-comparison"
+        aria-label="Action loss compared with the all-view reference"
+      >
+        <div class="cf-loss-rail">
+          <span class="cf-reference-bar"></span><span
+            class="cf-extra-loss"
+            data-cf-extra-loss></span><i class="cf-reference-marker"></i>
+        </div>
+        <div class="cf-loss-key">
+          <span>Reference</span><strong data-cf-loss-change
+            >No branch removed</strong
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-ledger">
+      <div class="cf-ledger-heading">
+        <span data-cf-chart-title>Loss increase when masked</span><span
+          class="cf-ledger-symbol"
+          data-cf-chart-symbol>Δℓ</span
+        >
+      </div>
+      <div
+        class="cf-sensitivity-chart"
+        data-cf-chart
+        aria-label="Illustrative action loss increases for the three masked views"
+      >
+        {
+          cfViews.map((view, index) => (
+            <div
+              class="cf-credit-row"
+              data-cf-credit={index}
+              style={`--camera-color:${view.color}`}
+            >
+              <strong class="cf-column-value" data-cf-delta>
+                —
+              </strong>
+              <div class="cf-delta-track" aria-hidden="true">
+                <span data-cf-delta-bar />
+              </div>
+              <span class="cf-row-label">
+                <i aria-hidden="true" />
+                {view.label}
+              </span>
+              <span class="cf-zscore">
+                z <b data-cf-z>—</b>
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="cf-equations">
+        <p class="cf-equation" data-cf-chart-equation>
+          Δℓ<sub>m</sub> = ℓ<sub>−m</sub> − ℓ<sub>all</sub>
+        </p>
+        <p class="cf-normalize-equation" data-cf-normalize-equation>
+          z<sub>m</sub> = (Δℓ<sub>m</sub> − μ) / (s + ε)
+        </p>
+        <p data-cf-insight>
+          Compare each masked pass with the same all-view reference.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p class="cf-annotation">
+    Images illustrate branch masking, not pixel removal. CF evaluation is
+    training-only; loss and importance values are illustrative.
+  </p>
+  <details class="cf-math">
+    <summary
+      >Training and inference details <span aria-hidden="true">+</span></summary
+    >
+    <div>
+      <p>
+        For the reference pass, all gates equal 1. Each intervention sets one
+        gate to 0 while holding model parameters, the action-noise level, and
+        the sampled Gaussian noise fixed. Standardization retains the sign of
+        the loss changes.
+      </p>
+      <p>
+        The critic learns expected normalized CF credit from detached visual
+        features. Its predictions produce a detached soft target: r<sup
+          >teach</sup
+        > = softmax(ẑ / τ). KL(r<sup>teach</sup> ∥ r) calibrates the router alongside
+        the action loss.
+      </p>
+      <p>
+        For illustration, the critic fits the displayed credit values with τ =
+        1, and the learned router matches its soft target. The bar-chart
+        transition summarizes this training relationship; it does not imply that
+        raw loss changes directly become inference weights. At inference, the
+        router predicts r(o) once per observation. The action-attention gates
+        are w = 3r, and log w biases the visual attention logits.
+      </p>
+    </div>
+  </details>
+  <span class="sr-only" data-cf-status aria-live="polite" aria-atomic="true"
+    >Reference pass. All three view gates are one.</span
+  >
+  <noscript
+    ><p>
+      Enable JavaScript to step through the animation. The three branch-masking
+      evaluations produce signed loss changes, which are standardized to train a
+      critic. The critic’s soft targets supervise the router through KL
+      calibration.
+    </p></noscript
+  >
+</div>
+
+<script>
+  import { cfExamples, stagesFor, valuesFor } from "../lib/counterfactual";
+  document.querySelectorAll<HTMLElement>("[data-cf-flow]").forEach((root) => {
+    const scene = cfExamples[root.dataset.example as keyof typeof cfExamples];
+    const cfViews = scene.views;
+    const cfStages = stagesFor(cfViews);
+    const { deltas, credits, targets } = valuesFor(cfViews);
+    const strongest = targets.indexOf(Math.max(...targets));
+    let stage = 0;
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches;
+    let visible = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
+      root.querySelector<T>(selector)!;
+    const steps = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-cf-step]"),
+    ];
+    const sign = (value: number) =>
+      `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(2)}`;
+    const render = (announce = false) => {
+      root.dataset.stage = String(stage);
+      const normalized = stage >= 4;
+      root.dataset.normalized = String(normalized);
+      const masked = stage > 0 && stage < 4 ? stage - 1 : -1;
+      find("[data-cf-title]").textContent = cfStages[stage].title;
+      find("[data-cf-description]").textContent = cfStages[stage].description;
+      steps.forEach((button, index) =>
+        button.setAttribute("aria-pressed", String(index === stage)),
+      );
+      find("[data-cf-chart-title]").textContent = normalized
+        ? "View weights"
+        : "Loss increase when masked";
+      find("[data-cf-chart-symbol]").textContent = normalized ? "r" : "Δℓ";
+      find("[data-cf-chart]").setAttribute(
+        "aria-label",
+        normalized
+          ? "Illustrative normalized view weights; percentages sum to one hundred"
+          : "Illustrative loss increases from masking each view",
+      );
+      find("[data-cf-chart-equation]").innerHTML = normalized
+        ? "Σ r<sub>m</sub> = 1"
+        : "Δℓ<sub>m</sub> = ℓ<sub>−m</sub> − ℓ<sub>all</sub>";
+      find("[data-cf-normalize-equation]").hidden = !normalized;
+      cfViews.forEach((_, index) => {
+        const camera = find(`[data-cf-camera="${index}"]`);
+        camera.setAttribute("aria-pressed", String(index === masked));
+        camera.querySelector<HTMLElement>("[data-cf-gate]")!.textContent =
+          `Gate ${index === masked ? "0" : "1"}`;
+        root
+          .querySelector(`[data-cf-wire="${index}"]`)!
+          .classList.toggle("is-masked", index === masked);
+        root
+          .querySelector(`[data-cf-branch="${index}"]`)!
+          .classList.toggle("is-disconnected", index === masked);
+        camera.classList.toggle("is-important", normalized && index === strongest);
+        const measured = stage > index;
+        const row = find(`[data-cf-credit="${index}"]`);
+        row.classList.toggle(
+          "is-current",
+          index === masked || (normalized && index === strongest),
+        );
+        row.querySelector<HTMLElement>("[data-cf-delta]")!.textContent =
+          normalized
+            ? `${(targets[index] * 100).toFixed(1)}%`
+            : measured
+              ? sign(deltas[index])
+              : "—";
+        row.querySelector<HTMLElement>("[data-cf-z]")!.textContent = normalized
+          ? sign(credits[index])
+          : "—";
+        row.querySelector<HTMLElement>("[data-cf-delta-bar]")!.style.height =
+          normalized
+            ? `${targets[index] * 100}%`
+            : measured
+              ? `${(deltas[index] / Math.max(...deltas)) * 100}%`
+              : "0%";
+      });
+      find("[data-cf-loss-label]").textContent =
+        masked >= 0 ? `${cfViews[masked].label} masked` : "All views available";
+      find("[data-cf-loss-symbol]").innerHTML =
+        masked >= 0 ? "ℓ<sub>−view</sub>" : "ℓ<sub>all</sub>";
+      root.style.setProperty(
+        "--active-view-color",
+        masked >= 0 ? cfViews[masked].color : "#0071e3",
+      );
+      find("[data-cf-extra-loss]").style.width =
+        masked >= 0 ? `${(deltas[masked] / 0.6) * 100}%` : "0%";
+      find("[data-cf-loss-change]").textContent =
+        masked >= 0
+          ? `${sign(deltas[masked])} loss without ${cfViews[masked].label.toLowerCase()}`
+          : normalized
+            ? "All three interventions evaluated"
+            : "No branch removed";
+      find("[data-cf-insight]").textContent = normalized
+        ? scene.insight
+        : masked === strongest
+          ? `Removing the ${cfViews[strongest].label.toLowerCase()} branch causes the largest loss increase.`
+          : "Compare each masked pass with the same all-view reference.";
+      if (announce)
+        find("[data-cf-status]").textContent =
+          `${cfStages[stage].title} ${cfStages[stage].description}`;
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      const running = playing && visible && !document.hidden && !root.closest("[hidden]");
+      root.dataset.playing = String(running);
+      find("[data-cf-play]").setAttribute(
+        "aria-label",
+        playing
+          ? "Pause counterfactual animation"
+          : "Play counterfactual animation",
+      );
+      find("[data-cf-play-icon]").textContent = playing ? "Ⅱ" : "▶";
+      find("[data-cf-play-text]").textContent = playing ? "Pause" : "Play";
+      if (running)
+        timer = setTimeout(() => {
+          stage = (stage + 1) % cfStages.length;
+          render();
+          schedule();
+        }, (stage === 4 ? 6000 : 4000) / 1.25);
+    };
+    const select = (index: number) => {
+      stage = index;
+      playing = false;
+      render(true);
+      schedule();
+    };
+    steps.forEach((button, index) =>
+      button.addEventListener("click", () => select(index)),
+    );
+    root
+      .querySelectorAll<HTMLButtonElement>("[data-cf-camera]")
+      .forEach((button, index) =>
+        button.addEventListener("click", () => select(index + 1)),
+      );
+    find("[data-cf-play]").addEventListener("click", () => {
+      playing = !playing;
+      schedule();
+    });
+    find("[data-cf-replay]").addEventListener("click", () => {
+      stage = 0;
+      playing = true;
+      render(true);
+      schedule();
+    });
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.1 },
+    ).observe(root);
+    document.addEventListener("visibilitychange", schedule);
+    root.addEventListener("cf-visibility", schedule);
+    window
+      .matchMedia("(prefers-reduced-motion: reduce)")
+      .addEventListener("change", (event) => {
+        if (event.matches) {
+          playing = false;
+          schedule();
+        }
+      });
+    render();
+    schedule();
+  });
+</script>

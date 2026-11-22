@@ -1,5 +1,6 @@
 ---
 import VideoPlayer from "./VideoPlayer.astro";
+import TaskTraits from "./TaskTraits.astro";
 import { media } from "../lib/media";
 interface Props {
   task: "cable" | "peg-l";
@@ -47,6 +48,11 @@ const clipTitle = (id: string) =>
     <div class="precision-task">
       <p class="precision-kicker">Flexiv · Consecutive successes</p>
       <h3 data-precision-title>{clipTitle(clips[0].id)}</h3>
+      <TaskTraits
+        traits={cable
+          ? ["High precision", "Tight pose tolerances"]
+          : ["High precision", "Fine alignment"]}
+      />
       {
         !cable && (
           <a

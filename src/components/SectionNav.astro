@@ -24,6 +24,7 @@ const sections = [
       FlexWAM
     </a>
     <div
+      id="page-navigation"
       class="section-nav-scroll flex min-w-0 items-center justify-start gap-1 overflow-x-auto"
     >
       {
@@ -38,10 +39,46 @@ const sections = [
         ))
       }
     </div>
+    <button
+      class="explore-toggle"
+      type="button"
+      aria-controls="page-navigation"
+      aria-expanded="false">Explore <span aria-hidden="true">⌄</span></button
+    >
+    <a class="nav-method-action" href="#method"
+      >How it works <span aria-hidden="true">↗</span></a
+    >
   </div>
 </nav>
 
 <script>
+  const nav = document.querySelector<HTMLElement>(".site-nav")!;
+  const toggle = nav.querySelector<HTMLButtonElement>(".explore-toggle")!;
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("menu-open");
+  };
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("menu-open", open);
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !nav.contains(event.target))
+      closeMenu();
+  });
+  nav.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  nav
+    .querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", closeMenu));
+  window
+    .matchMedia("(min-width: 1101px)")
+    .addEventListener("change", closeMenu);
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
   );

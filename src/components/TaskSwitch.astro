@@ -1,5 +1,6 @@
 ---
 import Clip from "./Clip.astro";
+import TaskTraits from "./TaskTraits.astro";
 import { media } from "../lib/media";
 interface ClipItem {
   src: string;
@@ -13,6 +14,7 @@ interface Panel {
   label: string;
   platform: string;
   description: string;
+  traits: string[];
   clips: ClipItem[];
 }
 interface Props {
@@ -34,6 +36,7 @@ const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 >
   <div class="demo-heading">
     <h3 data-demo-title>{panels[0].label}</h3>
+    <TaskTraits traits={panels[0].traits} />
     <p data-demo-description>{panels[0].description}</p>
   </div>
   {
@@ -46,6 +49,7 @@ const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         data-panel={panel.id}
         data-title={panel.label}
         data-description={panel.description}
+        data-traits={JSON.stringify(panel.traits)}
         hidden={index !== 0}
         tabindex="0"
       >
@@ -96,6 +100,7 @@ const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
               </>
             </span>
             <span class="thumbnail-name">{panel.label}</span>
+            <span class="thumbnail-trait">{panel.traits[0]}</span>
             <span class="thumbnail-platform">{panel.platform}</span>
           </button>
         ))
@@ -179,6 +184,14 @@ const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
         selected.dataset.title || "";
       root.querySelector<HTMLElement>("[data-demo-description]")!.textContent =
         selected.dataset.description || "";
+      const traits: string[] = JSON.parse(selected.dataset.traits || "[]");
+      root.querySelector<HTMLElement>("[data-task-traits]")!.replaceChildren(
+        ...traits.map((trait) => {
+          const item = document.createElement("li");
+          item.textContent = trait;
+          return item;
+        }),
+      );
       revealTab(tab);
       selected.scrollLeft = 0;
       updateCarousel();

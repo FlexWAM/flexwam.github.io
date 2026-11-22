@@ -1,0 +1,10 @@
+---
+interface Props {
+  traits: string[];
+}
+const { traits } = Astro.props;
+---
+
+<ul class="task-traits" data-task-traits aria-label="Task characteristics">
+  {traits.map((trait) => <li>{trait}</li>)}
+</ul>

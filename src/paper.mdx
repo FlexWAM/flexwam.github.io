@@ -59,6 +59,7 @@ import OverviewVideo from "./components/OverviewVideo.astro";
 import PrecisionTrial from "./components/PrecisionTrial.astro";
 import RoutingGallery from "./components/RoutingGallery.astro";
 import EvaluationGallery from "./components/EvaluationGallery.astro";
+import CounterfactualExamples from "./components/CounterfactualExamples.astro";
 
 import SuccessChart from "./components/SuccessChart.astro";
 
@@ -83,7 +84,7 @@ import tasks from "./assets/tasks.png";
 
 <section className="research-section demo-section not-prose" aria-labelledby="routing">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">01 / Visual routing</p><h2 id="routing">Flexible visual routing</h2></div>
+    <div><p className="chapter-kicker">Visual routing</p><h2 id="routing">Different views.<br />Changing priorities.</h2></div>
     <p className="chapter-intro">FlexWAM rollouts show three camera views and their dynamic routing weights.</p>
   </header>
   <RoutingGallery />
@@ -91,8 +92,8 @@ import tasks from "./assets/tasks.png";
 
 <section className="research-section not-prose" aria-labelledby="perspective">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">02 / Motivation</p><h2 id="perspective">Different views, different roles</h2></div>
-    <p className="chapter-intro">Complementary camera views reveal different details, and their relevance changes as manipulation unfolds.</p>
+    <div><p className="chapter-kicker">The motivation</p><h2 id="perspective">View importance varies<br />across manipulation stages.</h2></div>
+    <p className="chapter-intro">Different stages require different visual cues—from locating the target to fine alignment and contact.</p>
   </header>
 
   <Figure fullWidth>
@@ -106,26 +107,24 @@ import tasks from "./assets/tasks.png";
   </div>
 </section>
 
-<section className="research-section not-prose" aria-labelledby="method">
+<section className="research-section method-section not-prose" aria-labelledby="method">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">03 / Method</p><h2 id="method">Counterfactual visual routing</h2></div>
+    <div><p className="chapter-kicker">How it works</p><h2 id="method">Counterfactual credit.<br />Flexible visual routing.</h2></div>
     <p className="chapter-intro">FlexWAM encodes each view independently and alternates within-view and cross-view attention. <strong>Counterfactual (CF) view credit</strong> measures action-loss changes under view masking, while a critic learns normalized credit to calibrate the router. View-Routed Action Attention uses observation-dependent camera weights to adapt each view’s contribution to action generation.</p>
   </header>
 
-  <figure className="method-framework">
-    <header>
-      <h3><span>Mask a view.</span>{" "}<span>Measure what changes.</span></h3>
-      <p>Masking a view reveals its credit through the change in action loss; a critic learns normalized credit to calibrate the router.</p>
-    </header>
+  <figure className="method-framework architecture-overview">
     <Picture src={framework} alt="FlexWAM framework: view-aware world modeling, counterfactual view credit, and the view-routed action expert." />
     <figcaption>The critic supervises routing during training; observation-dependent view weights guide action generation through View-Routed Action Attention.</figcaption>
   </figure>
+
+  <CounterfactualExamples />
 
 </section>
 
 <section className="research-section not-prose" aria-labelledby="experiments">
   <header className="chapter-heading">
-    <div><p className="chapter-kicker">04 / Experiments</p><h2 id="experiments">Precision insertion. Deformable and dynamic manipulation.</h2></div>
+    <div><p className="chapter-kicker">Real-world experiments</p><h2 id="experiments">Precision insertion.<br />Deformable &amp; dynamic tasks.</h2></div>
     <p className="chapter-intro">Five real-world tasks test fine alignment, deformable-object manipulation, and moving-object handling on the single-arm Flexiv and dual-arm PiPER.</p>
   </header>
 

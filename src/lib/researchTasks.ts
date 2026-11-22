@@ -3,6 +3,7 @@ export const researchTasks = [
     id: "cable",
     label: "Cable insertion",
     platform: "Flexiv",
+    traits: ["High precision", "Tight pose tolerances"],
     trials: "20 trials",
     scene: 16,
     description:
@@ -11,6 +12,7 @@ export const researchTasks = [
   {
     id: "peg-l",
     label: "L-shaped Peg-in-Hole",
+    traits: ["High precision", "Orientation alignment"],
     platform: "Flexiv",
     trials: "20 trials",
     scene: 19,
@@ -20,6 +22,7 @@ export const researchTasks = [
   {
     id: "peg-round",
     label: "Round Peg-in-Hole",
+    traits: ["High precision", "Tight clearance"],
     platform: "Flexiv",
     trials: "20 trials",
     scene: 14,
@@ -29,6 +32,7 @@ export const researchTasks = [
   {
     id: "pencil",
     label: "Pencil case packing",
+    traits: ["Deformable objects", "Bimanual manipulation"],
     platform: "PiPER",
     trials: "20 trials",
     scene: 17,
@@ -38,6 +42,7 @@ export const researchTasks = [
   {
     id: "conveyor",
     label: "Conveyor sorting",
+    traits: ["Dynamic manipulation", "Moving targets"],
     platform: "PiPER",
     trials: "100 blocks",
     scene: 8,
