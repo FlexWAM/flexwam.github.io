@@ -34,8 +34,8 @@ weights are illustrative, not measurements extracted from the routing labels. Ea
 is masked in turn with fixed model parameters and action noise. The loss-change
 bars transform in place into view weights after normalization. Image-and-text
 tabs switch between examples; hidden examples suspend playback. Each example
-retains its own state and branch-masking controls. Playback runs at 1.25× the
-original pace (3.2 seconds per step, 4.8 seconds for the final weights).
+retains its own state and branch-masking controls. Every animation step lasts
+2 seconds, including each masked view and the final weights.
 
 The expandable details explain the training-only critic, detached soft targets,
 and KL router calibration. The illustrative critic fits the normalized credits

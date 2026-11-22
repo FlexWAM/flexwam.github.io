@@ -385,7 +385,7 @@ const paths = [
           stage = (stage + 1) % cfStages.length;
           render();
           schedule();
-        }, (stage === 4 ? 6000 : 4000) / 1.25);
+        }, 2000);
     };
     const select = (index: number) => {
       stage = index;
