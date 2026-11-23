@@ -66,3 +66,23 @@ npm run build
 ```
 
 Pushes to `main` are deployed automatically with GitHub Pages.
+
+## Media loading
+
+Only the Overview poster loads immediately. Other video posters load within
+350 px of the viewport, and hidden task panels wait until selected. Video
+sources remain deferred until playback is needed. The Overview MP4 uses
+faststart (metadata before media data); its encoded video and audio streams
+are unchanged.
+
+CF task selectors use small, aspect-preserving thumbnails; full-size views
+remain unchanged. After replacing their source images, regenerate with
+`python scripts/generate-cf-thumbnails.py` (requires Pillow).
+
+For loading-performance checks, use the production build rather than the
+development server, which may compile assets on first request:
+
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4322
+```

@@ -4,8 +4,9 @@ interface Props {
   title: string;
   autoplay?: boolean;
   hasAudio?: boolean;
+  priority?: boolean;
 }
-const { src, title, autoplay = true, hasAudio = false } = Astro.props;
+const { src, title, autoplay = true, hasAudio = false, priority = false } = Astro.props;
 const isRouting = src.includes("/router/");
 // Evaluation compilations already contain stage-specific speedups and labels.
 // Play those files at 1x; only raw router/baseline clips get an extra 2x or 3x.
@@ -39,7 +40,8 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
       height={height}
       style={`aspect-ratio: ${width} / ${height}`}
       data-src={src}
-      poster={poster}
+      poster={priority ? poster : undefined}
+      data-poster={poster}
       aria-label={title}
       controls
       muted
@@ -153,10 +155,16 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
       player.querySelector<HTMLButtonElement>(".fullscreen-toggle")!;
     let manuallyPaused = false;
     let inView = false;
+    let nearView = false;
+    const loadPoster = () => {
+      if (!video.hasAttribute("poster") && video.dataset.poster)
+        video.poster = video.dataset.poster;
+    };
     const clearError = () => {
       errorNotice.hidden = true;
     };
     const load = (force = false) => {
+      loadPoster();
       if (
         (force || video.error || !video.getAttribute("src")) &&
         video.dataset.src
@@ -172,6 +180,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
     };
     const visible = () => !player.closest("[hidden]") && !document.hidden;
     const updatePlayback = () => {
+      if (nearView && visible()) loadPoster();
       if (!visible() || !inView) video.pause();
       else if (
         !motion.matches &&
@@ -292,5 +301,19 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
       { threshold: 0.15 },
     );
     observer.observe(player);
+    // The poster attribute itself initiates an image request, even when video
+    // preload is "none". Attach it only near the viewport; hidden task panels
+    // stay unloaded until selected. The overview keeps its eager poster.
+    const posterObserver = new IntersectionObserver(
+      ([entry]) => {
+        nearView = entry.isIntersecting;
+        if (nearView && visible()) {
+          loadPoster();
+          posterObserver.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px", threshold: 0 },
+    );
+    posterObserver.observe(player);
   });
 </script>

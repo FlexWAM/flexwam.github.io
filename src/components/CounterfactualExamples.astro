@@ -42,7 +42,7 @@ const examples = [
         tabindex={index === 0 ? 0 : -1}
         data-cf-tab={example.id}
       >
-        <img src={media(`images/counterfactual/${example.image}.webp`)} alt="" width="64" height="48" data-frame-source={["zipping", "conveyor", "round"].includes(example.id) ? "router" : "teaser"} />
+        <img src={media(`images/counterfactual/thumbnails/${example.image}.webp`)} alt="" width="64" height="48" loading="lazy" decoding="async" data-frame-source={["zipping", "conveyor", "round"].includes(example.id) ? "router" : "teaser"} />
         <span>{example.label}<small>{example.stage}</small></span>
       </button>
     ))}

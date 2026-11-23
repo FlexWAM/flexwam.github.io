@@ -8,7 +8,7 @@ const { src = media("videos/overview.mp4") } = Astro.props;
 ---
 
 <figure id="overview" class="overview-film not-prose">
-  <VideoPlayer src={src} title="FlexWAM research overview" hasAudio />
+  <VideoPlayer src={src} title="FlexWAM research overview" hasAudio priority />
   <figcaption>
     <span>Research overview</span>
     <span>Precision insertion · Bimanual manipulation · Dynamic sorting</span>
