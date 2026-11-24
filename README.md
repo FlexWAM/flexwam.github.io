@@ -71,9 +71,8 @@ Pushes to `main` are deployed automatically with GitHub Pages.
 
 Only the Overview poster loads immediately. Other video posters load within
 350 px of the viewport, and hidden task panels wait until selected. Video
-sources remain deferred until playback is needed. The Overview MP4 uses
-faststart (metadata before media data); its encoded video and audio streams
-are unchanged.
+sources remain deferred until playback is needed. Web MP4s use faststart
+(metadata before media data).
 
 CF task selectors use small, aspect-preserving thumbnails; full-size views
 remain unchanged. After replacing their source images, regenerate with
@@ -86,3 +85,31 @@ development server, which may compile assets on first request:
 npm run build
 npm run preview -- --host 127.0.0.1 --port 4322
 ```
+
+### Web video encodes (2026-11-24)
+
+Routing files have their speedups baked in: 2x for Flexiv and 3x for PiPER.
+The player starts at 1x; the Autonomous badge reports recorded speed multiplied
+by the selected playback rate. Video URLs include a revision to prevent old
+raw-speed files from being reused from cache.
+
+The 10 routing, 30 evaluation, and 4 visible randomized-test sequences target
+roughly two-thirds of their original file sizes. Overview targets 50 MB.
+Encodes retain the source dimensions and 30 fps, using two-pass H.264 encoding.
+Evaluation, randomized-test, and Overview timing and audio are preserved;
+the audio track in one routing source is retimed with its video.
+
+Originals, staged encodes, checksums, and quality reports are stored outside
+the published site in `../Flexwam_materials/web-video-optimization-20261124/`.
+The encoding script always reads that workspace's immutable originals, so a
+rerun does not compress an already optimized file or apply a speedup twice:
+
+```bash
+python scripts/optimize-web-videos.py --ffmpeg /path/to/ffmpeg \
+  --workspace ../Flexwam_materials/web-video-optimization-20261124 \
+  --groups router random evaluation overview --overview-bytes 50000000
+```
+
+Outputs are staged for review, not installed automatically. If source videos
+are replaced later, use a new workspace, review the new encodes, copy them to
+`public/videos`, and update the URL revision in `VideoPlayer.astro`.

@@ -8,11 +8,14 @@ interface Props {
 }
 const { src, title, autoplay = true, hasAudio = false, priority = false } = Astro.props;
 const isRouting = src.includes("/router/");
-// Evaluation compilations already contain stage-specific speedups and labels.
-// Play those files at 1x; only raw router/baseline clips get an extra 2x or 3x.
+// Routing speedups are encoded into the web files, like evaluation compilations.
+// Keep the player at 1x so the recorded 2x/3x speed is not applied twice.
 const isTaskVideo = isRouting || src.includes("/baseline/");
 const isPiperTask = /\/(?:pencil|conveyor)-/.test(src);
-const initialPlaybackRate = isTaskVideo ? (isPiperTask ? 3 : 2) : 1;
+const recordedSpeed = isRouting ? (isPiperTask ? 3 : 2) : 1;
+const initialPlaybackRate = !isRouting && isTaskVideo ? (isPiperTask ? 3 : 2) : 1;
+// A new URL prevents cached raw routing clips from mixing with the 1x player.
+const playbackSrc = `${src}${src.includes("?") ? "&" : "?"}v=web-20261124`;
 const isFourThree =
   src.includes("/baseline/pencil-") || src.includes("/baseline/conveyor-");
 const width = isRouting ? 960 : isFourThree ? 640 : 1920;
@@ -30,6 +33,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
   class="video-player"
   data-autoplay={autoplay}
   data-playback-rate={initialPlaybackRate}
+  data-recorded-speed={recordedSpeed}
 >
   <div
     class:list={["video-frame", isRouting && "routing-frame"]}
@@ -39,7 +43,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
       width={width}
       height={height}
       style={`aspect-ratio: ${width} / ${height}`}
-      data-src={src}
+      data-src={playbackSrc}
       poster={priority ? poster : undefined}
       data-poster={poster}
       aria-label={title}
@@ -47,15 +51,15 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
       muted
       loop
       playsinline
-      preload="none"><a href={src}>Watch {title}</a></video
+      preload="none"><a href={playbackSrc}>Watch {title}</a></video
     >
     {
       isTaskVideo && (
-        <span class="autonomy-badge">Autonomous {initialPlaybackRate}x</span>
+        <span class="autonomy-badge">Autonomous {recordedSpeed * initialPlaybackRate}x</span>
       )
     }
   </div>
-  <noscript><p><a href={src}>Watch {title}</a></p></noscript>
+  <noscript><p><a href={playbackSrc}>Watch {title}</a></p></noscript>
   <div class="video-controls" hidden>
     <button
       type="button"
@@ -115,7 +119,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
   <p class="video-error" role="status" hidden>
     <span class="video-error-message">Unable to load this video.</span>
     <button type="button" class="video-retry">Retry</button>
-    <a href={src}>Open video</a>
+    <a href={playbackSrc}>Open video</a>
   </p>
 </div>
 
@@ -140,6 +144,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
     const retry = player.querySelector<HTMLButtonElement>(".video-retry")!;
     const autonomyBadge = player.querySelector<HTMLElement>(".autonomy-badge");
     const initialRate = Number(player.dataset.playbackRate) || 1;
+    const recordedSpeed = Number(player.dataset.recordedSpeed) || 1;
     video.defaultPlaybackRate = initialRate;
     video.playbackRate = initialRate;
     const mute = player.querySelector<HTMLButtonElement>(".mute-toggle");
@@ -228,7 +233,7 @@ const poster = src.replace("/videos/", "/posters/").replace(/\.mp4$/, ".jpg");
         `Playback speed for ${video.getAttribute("aria-label")}: ${video.playbackRate}×`,
       );
       if (autonomyBadge)
-        autonomyBadge.textContent = `Autonomous ${video.playbackRate}x`;
+        autonomyBadge.textContent = `Autonomous ${Number((recordedSpeed * video.playbackRate).toFixed(2))}x`;
     };
     video.addEventListener("ratechange", updateSpeedLabel);
     speed.addEventListener("click", () => {
