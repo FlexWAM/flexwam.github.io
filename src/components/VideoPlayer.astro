@@ -15,7 +15,8 @@ const isPiperTask = /\/(?:pencil|conveyor)-/.test(src);
 const recordedSpeed = isRouting ? (isPiperTask ? 3 : 2) : 1;
 const initialPlaybackRate = !isRouting && isTaskVideo ? (isPiperTask ? 3 : 2) : 1;
 // A new URL prevents cached raw routing clips from mixing with the 1x player.
-const playbackSrc = `${src}${src.includes("?") ? "&" : "?"}v=web-20261124`;
+const videoRevision = src.endsWith("/overview.mp4") ? "overview-20261124-142441" : "web-20261124";
+const playbackSrc = `${src}${src.includes("?") ? "&" : "?"}v=${videoRevision}`;
 const isFourThree =
   src.includes("/baseline/pencil-") || src.includes("/baseline/conveyor-");
 const width = isRouting ? 960 : isFourThree ? 640 : 1920;
