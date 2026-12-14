@@ -5,9 +5,9 @@
   --subtle: #6e6e73;
   --brand: #0071e3;
   --rule: #e5e5ea;
-  --maximum-text-width: 90rem;
+  --maximum-text-width: 73.75rem;
   --minimum-inline-margin: clamp(1.25rem, 5vw, 5.625rem);
-  --precision-media-width: 78.75rem;
+  --precision-media-width: 73.75rem;
   --routing-media-width: clamp(52rem, 72vw, 70rem);
   --display-font: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
@@ -66,7 +66,7 @@ body.prose {
 .site-nav {
   top: 12px;
   width: var(--page-width);
-  max-width: 1260px;
+  max-width: 1180px;
   margin: 12px auto 0;
   border: 1px solid #e5e5ea;
   border-radius: 20px;
@@ -175,7 +175,7 @@ main strong {
 }
 .overview-film {
   margin: 0 auto;
-  max-width: 1260px;
+  max-width: 1180px;
 }
 .overview-film .video-frame {
   border-radius: 24px;

@@ -24,13 +24,13 @@
 /* Research-page layout. Video and chart presentation are defined separately below. */
 :root {
   /* Wide media canvas; prose keeps its own readable measure. */
-  --maximum-text-width: 93.75rem;
+  --maximum-text-width: 73.75rem;
   --minimum-inline-margin: clamp(1.25rem, 3.6vw, 3.25rem);
   --page-width: min(
     var(--maximum-text-width),
     calc(100% - 2 * var(--minimum-inline-margin))
   );
-  --precision-media-width: 84rem;
+  --precision-media-width: 73.75rem;
   --routing-media-width: clamp(52rem, 64vw, 64rem);
   --actual-inline-margin: max(
     var(--minimum-inline-margin),
