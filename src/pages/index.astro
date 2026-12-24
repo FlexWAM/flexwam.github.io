@@ -9,7 +9,7 @@ import Table from "../components/Table.astro";
 
 import "../styles/global.css";
 import "../styles/research.css";
-import "../styles/supermimic.css";
+import "../styles/flexwam.css";
 import "../styles/counterfactual.css";
 import "katex/dist/katex-swap.css";
 
@@ -101,9 +101,11 @@ const resources = [
           <span>FlexWAM:</span> Learning Flexible Visual Routing for World Action
           Models
         </h1>
-        <div class="hero-authors"><Authors authors={authors} /></div>
-        {conference && <p class="hero-conference">{conference}</p>}
-        {notes && <Notes notes={notes} />}
+        <div class="hero-byline flex flex-col items-center gap-6">
+          <div class="hero-authors"><Authors authors={authors} /></div>
+          {conference && <p class="hero-conference">{conference}</p>}
+          {notes && <Notes notes={notes} />}
+        </div>
         {links && <Links links={links} />}
         <div class="hero-actions not-prose">
           {

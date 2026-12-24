@@ -132,7 +132,7 @@ main strong {
 .site-hero h1 {
   max-width: 1200px;
   font-family: var(--display-font);
-  font-size: clamp(2.35rem, 4.9vw, 4.5rem);
+  font-size: clamp(2.05rem, 4.1vw, 3.75rem);
   line-height: 1.08;
   letter-spacing: -0.055em;
   font-weight: 650;
@@ -141,10 +141,13 @@ main strong {
 .research-title > span {
   color: var(--brand);
 }
+.hero-byline {
+  margin-top: 1.35rem;
+}
 .hero-authors {
   max-width: 1040px;
-  margin-top: 2.5rem;
-  font-size: 17px;
+  margin-top: 0;
+  font-size: 1.125rem;
 }
 .hero-authors a {
   color: #37373e;
@@ -154,8 +157,8 @@ main strong {
 }
 .affiliations {
   max-width: 1000px;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 .hero-actions {
   margin-top: 1.8rem;
@@ -187,41 +190,47 @@ main strong {
 .research-section {
   --research-copy-width: 65rem;
   border-top: 0;
-  margin-top: clamp(5rem, 9vw, 9rem);
+  margin-top: clamp(3rem, 5.5vw, 4.5rem);
   padding-top: 0;
 }
 .research-section:is(.demo-section, .method-section) {
   background: #f5f5f7;
   box-shadow: 0 0 0 100vmax #f5f5f7;
   clip-path: inset(0 -100vmax);
-  padding-block: clamp(4rem, 8vw, 8rem);
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 .chapter-heading {
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
 }
 .research-section .chapter-kicker {
   color: var(--ink);
-  font-size: 17px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: none;
   margin-bottom: 18px;
 }
+.research-section[aria-labelledby="routing"] .chapter-kicker {
+  font-size: 28px;
+}
 .chapter-heading h2,
 .section-heading h2 {
   font-family: var(--display-font);
   color: var(--ink);
-  font-size: clamp(2.2rem, 4.8vw, 4.5rem);
+  font-size: clamp(1.9rem, 4vw, 3.75rem);
   line-height: 1.09;
   font-weight: 650;
   letter-spacing: -0.05em;
   padding: 0;
 }
+#routing {
+  font-size: clamp(1.8rem, 3.7vw, 3.4rem);
+}
 .research-section .chapter-intro {
   font-size: clamp(18px, 1.65vw, 22px);
   line-height: 1.55;
   color: var(--subtle);
-  margin-top: 25px;
+  margin-top: 12px;
 }
 .chapter-heading .chapter-intro strong {
   font-weight: 550;
@@ -232,7 +241,7 @@ main strong {
 }
 .section-heading.precision-intro {
   text-align: center;
-  margin-top: clamp(5rem, 9vw, 9rem);
+  margin-top: clamp(3rem, 5.5vw, 4.5rem);
   max-width: 1100px;
 }
 .precision-intro p {
@@ -548,11 +557,14 @@ main strong {
   .hero-inner {
     padding-top: 60px;
   }
+  .hero-byline {
+    margin-top: 1.1rem;
+  }
   .hero-authors {
-    font-size: 15px;
+    font-size: 1rem;
   }
   .affiliations {
-    font-size: 12px;
+    font-size: 0.95rem;
   }
   .research-section .chapter-intro {
     font-size: 18px;
@@ -583,7 +595,10 @@ main strong {
     font-size: 16px;
   }
   .research-section .chapter-kicker {
-    font-size: 15px;
+    font-size: 23px;
+  }
+  .research-section[aria-labelledby="routing"] .chapter-kicker {
+    font-size: 24px;
   }
   .research-takeaway p {
     font-size: 17px;
